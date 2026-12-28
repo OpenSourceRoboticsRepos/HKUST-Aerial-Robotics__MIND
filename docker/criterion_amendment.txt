@@ -1,0 +1,7 @@
+2026-12-28T22:12:16+01:00
+AMENDMENT, written after the runs. criterion.txt is unchanged.
+The scene of each scenario was read from Fig. 5 and the GIFs, assuming av2_sim_N.gif shows demo_N. That is wrong for 1 and 4:
+the agent ids printed in the GIFs show av2_sim_1 = demo_4 (id 29782) and av2_sim_4 = demo_1 (ids 71783, 71813), and the ego
+heading changes by +60 deg in demo_1 (the left turn) and by +2 deg in demo_4 (straight). So, by the same scene descriptions:
+  Scen. I = demo_2 (unchanged)   Scen. II = demo_4   Scen. III = demo_1
+Both scorings are reported. The result is the same with either.

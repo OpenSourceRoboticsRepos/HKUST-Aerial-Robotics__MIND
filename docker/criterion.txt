@@ -1,0 +1,25 @@
+2026-12-28T21:01:51+01:00
+PASS CRITERION, written before the first run of any demo. Not to be changed.
+
+Which demo is which scenario (from Fig. 5, Fig. 7 and misc/*.gif only; no run made yet):
+  Scen. I   = demo_2  ego goes straight, one car oncoming in the next lane, one car waiting on the left arm, parked cars
+  Scen. II  = demo_1  ego goes straight, one oncoming car turns left behind it
+  Scen. III = demo_4  ego makes the unprotected left turn, oncoming car also turns left
+  demo_3 (ego turns right) is not in Table III: only checked for completion and collisions.
+
+Metrics (own script docker/metrics.py; the repository has none, and the paper does not give the period):
+  period: from the step at which the planner takes over (4 s) to the end of the simulation (10 s)
+  avgSpd = mean ego speed; maxAbsAcc = max |a|; rmsAcc = sqrt(mean a^2)
+  a = longitudinal acceleration command applied in the kinematic model, one value per 0.02 s step
+  (a from differentiated speed is reported as a check; the whole 0-10 s period is reported as information)
+Cells: the 9 MIND cells of Table III. Tolerance: avgSpd +-10 %, maxAbsAcc +-20 %, rmsAcc +-20 % of the paper value.
+  I 4.25/0.89/0.59   II 4.14/0.99/0.76   III 2.63/1.04/0.66
+Safety, all 4 demos: 500 steps completed, every planning call returns a plan, and the ego box never overlaps the box
+  of another valid agent after take-over (oriented boxes, sizes from common/bbox.py).
+Repetitions: each demo twice. If they differ, the mean of the runs is scored and the spread is reported.
+
+success : safety holds in all runs AND at least 7 of 9 cells within tolerance
+partial : the demos run, but safety or the 7 of 9 cells do not hold
+failed  : the demos cannot be made to run
+not_replicable: only if the released code, data or weights turn out to be insufficient to run the closed loop
+Not scored (information): baselines MB+CP and NN+CP (not released), Table I (test labels not public), Table II.
